@@ -1,21 +1,28 @@
 # nginx sirve los archivos estáticos y reenvía /api y /uploads al backend.
-# ${BACKEND_URL} lo reemplaza la imagen de nginx al arrancar.
+# La imagen de nginx reemplaza las variables ${...} al arrancar.
 server {
-    listen 80;
+    listen ${PORT};
     server_name _;
     charset utf-8;
     root /usr/share/nginx/html;
     index index.html;
     client_max_body_size 3m;
 
-    # La barra final quita el prefijo: /api/auth/me llega como /auth/me
+    # Con la dirección en una variable, nginx la vuelve a resolver si el backend cambia de IP.
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=30s ipv6=off;
+    set $backend ${BACKEND_URL};
+
+    proxy_ssl_server_name on; # necesario cuando el backend está en https (Render)
+    proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+
+    # Se quita el prefijo: /api/auth/me llega al backend como /auth/me
     location /api/ {
-        proxy_pass ${BACKEND_URL}/;
-        proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+        rewrite ^/api/(.*)$ /$1 break;
+        proxy_pass $backend;
     }
 
     location /uploads/ {
-        proxy_pass ${BACKEND_URL}/uploads/;
+        proxy_pass $backend;
     }
 
     # URLs sin extensión: /inicio-sesion sirve inicio-sesion.html

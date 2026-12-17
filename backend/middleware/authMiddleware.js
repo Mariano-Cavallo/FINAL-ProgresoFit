@@ -13,10 +13,8 @@ function leerCookie(req, nombre){
 }
 
 export function authenticateToken(req, res, next){
-    // El token llega en el header "Authorization: Bearer <token>"
-    // o en la cookie de sesión que se crea en el login.
-    const authHeader = req.headers['authorization'];
-    const token = (authHeader && authHeader.split(' ')[1]) || leerCookie(req, COOKIE_NAME);
+    // El token llega en la cookie de sesión que se crea en el login.
+    const token = leerCookie(req, COOKIE_NAME);
 
     if (!token){
         return res.status(401).json({error: 'Token no proporcionado'});

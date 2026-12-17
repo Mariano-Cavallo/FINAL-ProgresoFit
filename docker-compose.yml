@@ -47,24 +47,9 @@ services:
       postgres:
         condition: service_healthy
 
-  # ==================== FRONTEND PHP ====================
+  # ==================== FRONTEND (nginx) ====================
   frontend:
     container_name: progresofit-frontend
-    restart: always
-    build: .
-    ports:
-      - "8000:8000"
-    volumes:
-      - .:/app
-      - /app/vendor
-    environment:
-      API_BASE_URL: http://backend:3000
-    depends_on:
-      - backend
-
-  # ==================== FRONTEND NUEVO (sin PHP) ====================
-  web:
-    container_name: progresofit-web
     restart: always
     build: ./frontend
     ports:

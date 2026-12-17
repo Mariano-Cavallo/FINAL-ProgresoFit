@@ -569,6 +569,6 @@ footer img { max-width: 80px; margin-bottom: 10px; }
   .btn-salir { margin-left: 0; }
 }
 
-/* ── Mensajes y estados (frontend sin PHP) ───── */
+/* ── Mensajes y estados ───── */
 .ok-msg { color: #1e7d46; font-weight: 600; margin-bottom: 1rem; }
 [hidden] { display: none !important; }

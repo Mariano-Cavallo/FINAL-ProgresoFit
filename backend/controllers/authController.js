@@ -51,7 +51,7 @@ export async function loginController(req, res) {
         const result = await authService.login(email, password);
 
         res.cookie(COOKIE_NAME, result.token, { ...opcionesCookie(req), maxAge: 24 * 60 * 60 * 1000 });
-        res.json(result);
+        res.json({ user: result.user });
     } catch (error) {
         res.status(401).json({ error: error.message });
     }
