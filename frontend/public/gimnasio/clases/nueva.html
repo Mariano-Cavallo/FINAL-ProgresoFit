@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva clase — ProgresoFit</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/formularios.css">
+    <link rel="stylesheet" href="/assets/css/clases.css">
+    <script type="module" src="/assets/js/pages/clase-nueva.js"></script>
+</head>
+<body>
+    <header class="site-header"></header>
+    <nav class="bottom-nav" aria-label="Menú inferior"></nav>
+
+    <main>
+        <h2>Nueva clase</h2>
+        <p id="mensaje" role="alert" hidden></p>
+        <form id="form-clase" method="post">
+            <label for="nombre">Actividad *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej: Spinning / Bicicleta" required>
+
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion"></textarea>
+
+            <label for="fecha">Fecha *</label>
+            <input type="date" id="fecha" name="fecha" required>
+
+            <label for="hora_inicio">Hora de inicio *</label>
+            <input type="time" id="hora_inicio" name="hora_inicio" required>
+
+            <label for="hora_fin">Hora de fin</label>
+            <input type="time" id="hora_fin" name="hora_fin">
+
+            <label for="cupo_maximo">Cupo máximo *</label>
+            <input type="number" id="cupo_maximo" name="cupo_maximo" min="1" required>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Crear clase</button>
+                <a href="/gimnasio/clases" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

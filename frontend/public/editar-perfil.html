@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar perfil — ProgresoFit</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/perfil.css">
+    <link rel="stylesheet" href="/assets/css/formularios.css">
+    <script type="module" src="/assets/js/pages/editar-perfil-alumno.js"></script>
+</head>
+<body>
+    <header class="site-header"></header>
+    <nav class="bottom-nav" aria-label="Menú inferior"></nav>
+
+    <main>
+        <div class="perfil-grid">
+            <section class="perfil-hero" aria-label="Foto">
+                <figure>
+                    <img id="foto" src="/assets/img/imagenUser.jpg" alt="Foto de perfil">
+                </figure>
+            </section>
+
+            <div>
+                <h2>Editar perfil</h2>
+                <dl class="info-lista">
+                    <dt>Miembro desde</dt>
+                    <dd id="miembro">-</dd>
+                </dl>
+                <p id="mensaje" role="alert" hidden></p>
+                <form id="form-editar-perfil-alumno" method="post" class="info-lista" novalidate>
+                    <fieldset>
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Tu email" required>
+                        <label for="fotodeperfil">Foto de perfil (opcional)</label>
+                        <input type="file" id="fotodeperfil" name="fotodeperfil" accept="image/jpeg, image/png, image/webp">
+                        <label for="contra_actual">Contraseña actual</label>
+                        <input type="password" id="contra_actual" name="contra_actual" autocomplete="current-password">
+                        <label for="contra_nueva">Nueva contraseña</label>
+                        <input type="password" id="contra_nueva" name="contra_nueva" autocomplete="new-password">
+                        <label for="contra_nueva_repetida">Repetir nueva contraseña</label>
+                        <input type="password" id="contra_nueva_repetida" name="contra_nueva_repetida" autocomplete="new-password">
+                    </fieldset>
+                    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

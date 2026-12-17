@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva rutina — ProgresoFit</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/rutinas.css">
+    <link rel="stylesheet" href="/assets/css/formularios.css">
+    <script type="module" src="/assets/js/pages/rutina-form.js"></script>
+</head>
+<body>
+    <header class="site-header"></header>
+    <nav class="bottom-nav" aria-label="Menú inferior"></nav>
+
+    <main>
+        <h2>Nueva rutina</h2>
+        <p id="mensaje" role="alert" hidden></p>
+        <form id="form-rutina" method="post">
+            <label for="titulo">Título *</label>
+            <input type="text" id="titulo" name="titulo" required>
+
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion"></textarea>
+
+            <label for="objetivo">Objetivo</label>
+            <input type="text" id="objetivo" name="objetivo" placeholder="Ej: Hipertrofia, Fuerza, Resistencia">
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Crear rutina</button>
+                <a href="/entrenador/rutinas" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

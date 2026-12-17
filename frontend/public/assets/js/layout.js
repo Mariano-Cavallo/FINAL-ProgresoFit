@@ -114,17 +114,36 @@ function montarPie() {
   );
 }
 
+// Corta la ejecución de la página mientras el navegador se va a otra.
+function irA(ruta) {
+  location.replace(ruta);
+  return new Promise(() => {});
+}
+
 // Devuelve el usuario logueado para que cada página pueda usarlo.
-export async function montarLayout() {
+// sesion: true exige estar logueado. roles: lista de roles que pueden ver la página.
+// Es solo para navegar cómodo: los permisos reales los controla el backend.
+export async function montarLayout({ sesion = false, roles } = {}) {
   montarEncabezado();
   montarPie();
   let usuario = null;
+  let sinServidor = false;
   try {
     usuario = await obtenerUsuario();
   } catch (error) {
     console.error(error); // sin backend se muestra el menú de visitante
+    sinServidor = true;
   }
   montarAcciones(usuario);
   montarMenuInferior(usuario);
+
+  if (!sesion && !roles) return usuario;
+  if (sinServidor) {
+    document.querySelector('main').replaceChildren(
+      crear('p', { class: 'error-msg', role: 'alert' }, 'No se pudo conectar con el servidor.'));
+    return new Promise(() => {});
+  }
+  if (!usuario) return irA('/inicio-sesion');
+  if (roles && !roles.includes(usuario.rol)) return irA('/');
   return usuario;
 }

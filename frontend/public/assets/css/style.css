@@ -505,7 +505,7 @@ footer address {
   color: var(--crema-dark);
 }
 
-footer small { color: var(--gris); font-size: .75rem; }
+footer small { color: #a8a29a; font-size: .75rem; }
 
 footer img { max-width: 80px; margin-bottom: 10px; }
 
@@ -568,3 +568,7 @@ footer img { max-width: 80px; margin-bottom: 10px; }
 @media (min-width: 641px) {
   .btn-salir { margin-left: 0; }
 }
+
+/* ── Mensajes y estados (frontend sin PHP) ───── */
+.ok-msg { color: #1e7d46; font-weight: 600; margin-bottom: 1rem; }
+[hidden] { display: none !important; }

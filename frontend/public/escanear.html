@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escanear QR — ProgresoFit</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/escanearQr.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+    <script type="module" src="/assets/js/pages/escanear.js"></script>
+</head>
+<body>
+    <header class="site-header"></header>
+    <nav class="bottom-nav" aria-label="Menú inferior"></nav>
+
+    <main>
+        <div class="scanner-container">
+            <h2>Escanear QR de acceso</h2>
+            <p class="scanner-subtitulo">Apuntá la cámara al código QR del alumno</p>
+            <p>
+                <label for="gimnasio">Gimnasio</label>
+                <select id="gimnasio"></select>
+            </p>
+
+            <div id="qr-reader"></div>
+
+            <div id="resultado" class="resultado" aria-live="assertive" hidden>
+                <div id="resultado-icono" class="resultado-icono" aria-hidden="true"></div>
+                <p id="resultado-tipo" class="resultado-tipo"></p>
+                <p id="resultado-mensaje" class="resultado-mensaje"></p>
+                <div id="resultado-aforo" class="resultado-aforo"></div>
+                <button type="button" id="btn-nuevo-scan" class="btn-nuevo-scan">Escanear otro QR</button>
+            </div>
+        </div>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

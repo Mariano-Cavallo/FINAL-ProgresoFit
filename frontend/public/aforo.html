@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aforo del gimnasio — ProgresoFit</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/aforo.css">
+    <script type="module" src="/assets/js/pages/aforo.js"></script>
+</head>
+<body>
+    <header class="site-header"></header>
+    <nav class="bottom-nav" aria-label="Menú inferior"></nav>
+
+    <main>
+        <div class="aforo-container">
+            <h2>Aforo en tiempo real</h2>
+            <p id="selector" hidden>
+                <label for="gimnasio">Gimnasio</label>
+                <select id="gimnasio"></select>
+            </p>
+            <div id="contenido" aria-live="polite"><p>Cargando…</p></div>
+            <p class="aforo-actualiza">Se actualiza automáticamente cada 30 segundos.</p>
+        </div>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

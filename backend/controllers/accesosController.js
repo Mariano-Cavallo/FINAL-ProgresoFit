@@ -24,6 +24,9 @@ export async function escanear(req, res) {
 
 export async function getAforo(req, res) {
   try {
+    if (req.user.rol === 'GIMNASIO' && String(req.user.gimnasio_id) !== req.params.gimnasioId) {
+      return res.status(403).json({ error: 'Solo podés ver el aforo de tu gimnasio' });
+    }
     const result = await accesosService.getAforo(req.params.gimnasioId);
     res.json(result);
   } catch (error) {

@@ -5,9 +5,11 @@ const SVG = 'http://www.w3.org/2000/svg';
 export function crear(etiqueta, atributos = {}, ...hijos) {
   const elemento = document.createElement(etiqueta);
   for (const [nombre, valor] of Object.entries(atributos)) {
-    elemento.setAttribute(nombre, valor);
+    // false/null/undefined: el atributo no se pone (sirve para disabled, hidden, etc.)
+    if (valor === false || valor === null || valor === undefined) continue;
+    elemento.setAttribute(nombre, valor === true ? '' : valor);
   }
-  elemento.append(...hijos);
+  elemento.append(...hijos.filter((hijo) => hijo !== false && hijo !== null && hijo !== undefined));
   return elemento;
 }
 

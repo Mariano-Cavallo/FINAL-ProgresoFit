@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscriptos — ProgresoFit</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/clases.css">
+    <script type="module" src="/assets/js/pages/clase-inscriptos.js"></script>
+</head>
+<body>
+    <header class="site-header"></header>
+    <nav class="bottom-nav" aria-label="Menú inferior"></nav>
+
+    <main>
+        <div class="panel-header">
+            <h2 id="titulo">Inscriptos</h2>
+            <a href="/gimnasio/clases" class="btn btn-secondary">Volver</a>
+        </div>
+        <p id="detalle" class="card-clase-horario" hidden></p>
+        <p id="mensaje" role="alert" hidden></p>
+        <table class="tabla-inscriptos" id="tabla" hidden>
+            <thead>
+                <tr>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Se anotó</th>
+                </tr>
+            </thead>
+            <tbody id="filas"></tbody>
+        </table>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

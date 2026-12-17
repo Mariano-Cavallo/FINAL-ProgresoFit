@@ -34,7 +34,11 @@ export async function updateProfile(requestingUser, targetId, { nombre, email, p
 
   const fields = {};
   if (nombre) fields.nombre = nombre;
-  if (email)  fields.email  = email;
+  if (email) {
+    const otro = await usuarioRepository.findByEmail(email);
+    if (otro && otro.id !== Number(targetId)) throw new Error('El correo ya está registrado');
+    fields.email = email;
+  }
 
   // si viene una nueva contraseña, verificar que la actual sea correcta antes de cambiarla
   if (password) {

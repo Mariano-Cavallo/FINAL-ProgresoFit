@@ -723,3 +723,13 @@
     width: 80px;
   }
 }
+/* Los resultados del buscador son botones (se pueden elegir con el teclado) */
+button.resultado-item {
+  width: 100%;
+  border: none;
+  background: none;
+  text-align: left;
+  font: inherit;
+}
+
+#dias { display: flex; flex-direction: column; gap: 16px; }

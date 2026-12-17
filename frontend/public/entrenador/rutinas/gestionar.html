@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionar rutina — ProgresoFit</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/rutinas.css">
+    <script type="module" src="/assets/js/pages/rutina-gestionar.js"></script>
+</head>
+<body>
+    <header class="site-header"></header>
+    <nav class="bottom-nav" aria-label="Menú inferior"></nav>
+
+    <main>
+        <div class="panel-header">
+            <h2 id="titulo">Rutina</h2>
+            <a href="/entrenador/rutinas" class="btn btn-secondary btn-sm">← Volver</a>
+        </div>
+        <p id="descripcion" class="text-muted" hidden></p>
+        <p id="mensaje" role="alert" hidden></p>
+
+        <section class="seccion-form">
+            <h3>Alumnos asignados</h3>
+            <ul class="lista-alumnos-asignados" id="asignados"></ul>
+            <p class="sin-ejercicios" id="sin-alumnos" hidden></p>
+            <form id="form-asignar" class="form-inline-dia" method="post" hidden>
+                <div>
+                    <label for="alumno_id">Asignar rutina a</label>
+                    <select id="alumno_id" name="alumno_id" required>
+                    <option value="">— Seleccioná un alumno —</option>
+                </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Asignar</button>
+            </form>
+        </section>
+
+        <section class="seccion-form">
+            <h3>Agregar día de entrenamiento</h3>
+            <form id="form-dia" class="form-inline-dia" method="post">
+                <div>
+                    <label for="nombre_dia">Nombre del día *</label>
+                    <input type="text" id="nombre_dia" name="nombre_dia" placeholder="Ej: Lunes — Piernas" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Agregar día</button>
+            </form>
+        </section>
+
+        <div id="dias" aria-live="polite"></div>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

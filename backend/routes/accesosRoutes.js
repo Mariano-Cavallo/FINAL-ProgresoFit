@@ -13,7 +13,7 @@ router.get('/historial', authenticateToken, checkRole(['ALUMNO']),         acces
 // ADMIN: escanea un QR para registrar entrada/salida
 router.post('/escanear', authenticateToken, checkRole(['ADMIN']),          accesosController.escanear);
 
-// ADMIN/ENTRENADOR/ALUMNO: consulta aforo actual de un gimnasio
-router.get('/aforo/:gimnasioId', authenticateToken, checkRole(['ADMIN', 'ENTRENADOR', 'ALUMNO']), accesosController.getAforo);
+// ADMIN/ENTRENADOR/ALUMNO: consulta aforo actual de un gimnasio. GIMNASIO: solo el suyo.
+router.get('/aforo/:gimnasioId', authenticateToken, checkRole(['ADMIN', 'ENTRENADOR', 'ALUMNO', 'GIMNASIO']), accesosController.getAforo);
 
 export default router;

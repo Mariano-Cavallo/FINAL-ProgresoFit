@@ -7,9 +7,13 @@ export class ErrorApi extends Error {
   }
 }
 
-export async function api(ruta, { metodo = 'GET', datos } = {}) {
+// datos: objeto que viaja como JSON. archivo: File que viaja tal cual (fotos).
+export async function api(ruta, { metodo = 'GET', datos, archivo } = {}) {
   const opciones = { method: metodo, headers: {} };
-  if (datos !== undefined) {
+  if (archivo) {
+    opciones.headers['Content-Type'] = archivo.type;
+    opciones.body = archivo;
+  } else if (datos !== undefined) {
     opciones.headers['Content-Type'] = 'application/json';
     opciones.body = JSON.stringify(datos);
   }

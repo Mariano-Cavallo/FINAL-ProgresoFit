@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos y suscripción — ProgresoFit</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/formularios.css">
+    <link rel="stylesheet" href="/assets/css/perfil.css">
+    <link rel="stylesheet" href="/assets/css/pagos.css">
+    <script type="module" src="/assets/js/pages/pago-suscripcion.js"></script>
+</head>
+<body>
+    <header class="site-header"></header>
+    <nav class="bottom-nav" aria-label="Menú inferior"></nav>
+
+    <main>
+        <h2>Seleccioná tu plan de suscripción</h2>
+        <p id="mensaje" role="alert" hidden></p>
+
+        <div class="perfil-grid">
+            <form id="form-plan" method="post" class="form-planes">
+                <div class="info-lista">
+                    <h2>Planes disponibles</h2>
+                    <div class="planes-seleccion" id="planes"></div>
+                </div>
+
+                <div class="info-lista pago-aviso">
+                    <p>Serás redirigido a Mercado Pago para completar el pago de forma segura.</p>
+                    <button type="submit">Pagar con Mercado Pago</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer></footer>
+</body>
+</html>
