@@ -44,7 +44,7 @@ function pintarAlumnos(asignados) {
 
 // ── Buscador de ejercicios de un día ──
 function agregarEjercicio(dia) {
-  const apiId = crear('input', { type: 'hidden', name: 'api_ejercicio_id' });
+  const idElegido = crear('input', { type: 'hidden', name: 'ejercicio_id' });
   const elegido = crear('span', { class: 'nombre-seleccionado' });
   const limpiar = crear('button', { type: 'button', class: 'btn-limpiar-ej', 'aria-label': 'Quitar ejercicio elegido' }, '✕');
   const seleccion = crear('div', { class: 'ejercicio-seleccionado', hidden: true }, elegido, limpiar);
@@ -52,7 +52,7 @@ function agregarEjercicio(dia) {
   const buscar = crear('input', {
     type: 'search', class: 'buscador-input', autocomplete: 'off',
     'aria-label': `Buscar ejercicio para ${dia.nombre_dia}`,
-    placeholder: 'Buscar ejercicio (ej: bench press, squat...)',
+    placeholder: 'Buscar ejercicio (ej.: sentadilla, tríceps)',
   });
   const resultados = crear('div', { class: 'buscador-resultados', hidden: true });
 
@@ -64,7 +64,7 @@ function agregarEjercicio(dia) {
   };
 
   const formulario = crear('form', { class: 'form-agregar-ej', method: 'post' },
-    apiId, seleccion,
+    idElegido, seleccion,
     crear('div', { class: 'form-ejercicio-fila' },
       numero('Series', 'series', 3),
       numero('Repeticiones', 'repeticiones', 10),
@@ -72,7 +72,7 @@ function agregarEjercicio(dia) {
       crear('div', {}, enviar)));
 
   const elegir = (ejercicio) => {
-    apiId.value = ejercicio?.api_id ?? '';
+    idElegido.value = ejercicio?.id ?? '';
     elegido.textContent = ejercicio?.nombre ?? '';
     seleccion.hidden = !ejercicio;
     enviar.disabled = !ejercicio;
@@ -98,7 +98,8 @@ function agregarEjercicio(dia) {
         contenido = ejercicios.map((ejercicio) => {
           const opcion = crear('button', { type: 'button', class: 'resultado-item' },
             crear('strong', {}, ejercicio.nombre),
-            ejercicio.musculos && crear('span', {}, ejercicio.musculos));
+            crear('span', {}, [ejercicio.grupo_muscular, ejercicio.musculos, ejercicio.gimnasio_nombre]
+              .filter(Boolean).join(' · ')));
           opcion.addEventListener('click', () => elegir(ejercicio));
           return opcion;
         });
@@ -116,7 +117,7 @@ function agregarEjercicio(dia) {
     await api(`${base}/dias/${dia.id}/ejercicios`, {
       metodo: 'POST',
       datos: {
-        api_ejercicio_id: Number(campos.api_ejercicio_id),
+        ejercicio_id: Number(campos.ejercicio_id),
         series_repeticiones: `${campos.series}x${campos.repeticiones}`,
         orden: Number(campos.orden),
       },

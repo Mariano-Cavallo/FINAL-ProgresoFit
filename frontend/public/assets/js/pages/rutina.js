@@ -11,7 +11,7 @@ const id = idDeLaUrl();
 function ejercicio(e) {
   return crear('div', { class: 'ejercicio-item' },
     crear('div', {},
-      crear('a', { href: `/ejercicio-local?id=${e.id}`, class: 'ejercicio-nombre' }, e.nombre),
+      crear('a', { href: `/ejercicio?id=${e.id}`, class: 'ejercicio-nombre' }, e.nombre),
       e.series_repeticiones && crear('div', { class: 'ejercicio-series' }, e.series_repeticiones)));
 }
 

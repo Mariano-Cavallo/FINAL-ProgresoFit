@@ -5,7 +5,7 @@ import { datos, fichaPerfil } from '../ficha.js';
 import { idDeLaUrl } from '../formato.js';
 import { montarLayout } from '../layout.js';
 
-await montarLayout({ sesion: true });
+const usuario = await montarLayout({ sesion: true });
 
 const contenido = document.querySelector('#contenido');
 const id = idDeLaUrl();
@@ -39,6 +39,8 @@ if (!id) {
         ['Teléfono', gimnasio.telefono],
       ]),
       aforo && ocupacion(aforo),
+      usuario.rol === 'ADMIN'
+        && crear('a', { href: `/gimnasio/entrenadores?id=${id}`, class: 'btn btn-primary' }, 'Entrenadores del gimnasio'),
       crear('a', { href: '/gimnasios', class: 'btn btn-outline' }, '← Volver a gimnasios')));
   } catch (error) {
     contenido.replaceChildren(crear('p', { class: 'text-muted' }, error.message));

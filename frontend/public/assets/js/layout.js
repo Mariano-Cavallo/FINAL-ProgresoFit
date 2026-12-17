@@ -12,13 +12,14 @@ const SECCIONES = [
 // Enlaces propios de cada rol en el encabezado.
 const ACCIONES = {
   ALUMNO: [['/pago-suscripcion', 'Suscripción'], ['/mi-qr', 'Mi QR de acceso'], ['/clases', 'Clases']],
-  ENTRENADOR: [['/entrenador/rutinas', 'Mis rutinas'], ['/aforo', 'Aforo del gimnasio']],
-  GIMNASIO: [['/gimnasio/clases', 'Mis clases']],
-  ADMIN: [['/aforo', 'Aforo del gimnasio'], ['/escanear', 'Escanear QR']],
+  ENTRENADOR: [['/entrenador/rutinas', 'Mis rutinas'], ['/ejercicios', 'Ejercicios'], ['/aforo', 'Aforo del gimnasio']],
+  GIMNASIO: [['/gimnasio/clases', 'Mis clases'], ['/ejercicios', 'Ejercicios'], ['/gimnasio/entrenadores', 'Mi equipo']],
+  ADMIN: [['/ejercicios', 'Ejercicios'], ['/aforo', 'Aforo del gimnasio'], ['/escanear', 'Escanear QR']],
 };
 
 const INICIO = ['/', 'Inicio', 'casa'];
 const PERFIL = ['/perfil', 'Perfil', 'persona'];
+const EJERCICIOS = ['/ejercicios', 'Ejercicios', 'pesa'];
 
 // Menú inferior: [ruta, texto, ícono, clase extra]
 const MENU_INFERIOR = {
@@ -30,9 +31,9 @@ const MENU_INFERIOR = {
     ['/gimnasios', 'Gimnasios', 'casa'],
     PERFIL,
   ],
-  ENTRENADOR: [INICIO, ['/entrenador/rutinas', 'Mis rutinas', 'documento'], PERFIL],
-  GIMNASIO: [INICIO, ['/aforo', 'Aforo', 'grupo'], ['/gimnasio/clases', 'Mis clases', 'calendario'], PERFIL],
-  ADMIN: [INICIO, ['/aforo', 'Aforo', 'grupo'], ['/escanear', 'Escanear', 'escaner'], PERFIL],
+  ENTRENADOR: [INICIO, ['/entrenador/rutinas', 'Mis rutinas', 'documento'], EJERCICIOS, PERFIL],
+  GIMNASIO: [INICIO, ['/aforo', 'Aforo', 'grupo'], ['/gimnasio/clases', 'Mis clases', 'calendario'], EJERCICIOS, PERFIL],
+  ADMIN: [INICIO, ['/aforo', 'Aforo', 'grupo'], ['/escanear', 'Escanear', 'escaner'], EJERCICIOS, PERFIL],
 };
 
 function estaActiva(ruta) {

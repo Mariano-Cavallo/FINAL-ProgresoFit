@@ -1,33 +1,36 @@
 import * as ejercicioService from '../services/ejercicioService.js';
-import * as ejercicioRepository from '../repositories/ejercicioRepository.js';
 
-export async function getAll(req, res) {
+// Ejecuta la acción y traduce los errores del servicio a respuestas HTTP.
+const manejar = (accion) => async (req, res) => {
   try {
-    const limit  = parseInt(req.query.limit)  || 20;
-    const offset = parseInt(req.query.offset) || 0;
-    const q      = req.query.q || '';
-    const result = await ejercicioService.listarEjercicios({ limit, offset, q });
-    res.json(result);
+    await accion(req, res);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    if (!error.status) console.error(error);
+    res.status(error.status || 500).json({ error: error.status ? error.message : 'Error al procesar el ejercicio' });
   }
-}
+};
 
-export async function getById(req, res) {
-  try {
-    const ejercicio = await ejercicioService.obtenerEjercicioExterno(req.params.id);
-    res.json(ejercicio);
-  } catch (error) {
-    res.status(404).json({ error: error.message });
-  }
-}
+// Un id que no es un número entero positivo se trata como inexistente.
+const idDe = (req) => (/^[1-9]\d{0,8}$/.test(req.params.id) ? Number(req.params.id) : 0);
 
-export async function getLocalById(req, res) {
-  try {
-    const ejercicio = await ejercicioRepository.findById(req.params.id);
-    if (!ejercicio) return res.status(404).json({ error: 'Ejercicio no encontrado' });
-    res.json(ejercicio);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-}
+export const getAll = manejar(async (req, res) => {
+  res.json(await ejercicioService.listar(req.user, req.query));
+});
+
+export const getById = manejar(async (req, res) => {
+  res.json(await ejercicioService.obtener(req.user, idDe(req)));
+});
+
+export const create = manejar(async (req, res) => {
+  res.status(201).json(await ejercicioService.crear(req.user, req.body));
+});
+
+export const update = manejar(async (req, res) => {
+  await ejercicioService.editar(req.user, idDe(req), req.body);
+  res.json({ message: 'Ejercicio actualizado' });
+});
+
+export const remove = manejar(async (req, res) => {
+  await ejercicioService.eliminar(req.user, idDe(req));
+  res.json({ message: 'Ejercicio eliminado' });
+});

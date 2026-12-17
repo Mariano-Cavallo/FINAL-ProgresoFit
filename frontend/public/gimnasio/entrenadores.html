@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrenadores del gimnasio — ProgresoFit</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/rutinas.css">
+    <link rel="stylesheet" href="/assets/css/formularios.css">
+    <script type="module" src="/assets/js/pages/gimnasio-entrenadores.js"></script>
+</head>
+<body>
+    <header class="site-header"></header>
+    <nav class="bottom-nav" aria-label="Menú inferior"></nav>
+
+    <main>
+        <h2 id="titulo">Mi equipo</h2>
+        <p class="text-muted">Los entrenadores del equipo usan y amplían la biblioteca de ejercicios del gimnasio.</p>
+        <p id="mensaje" role="alert" hidden></p>
+        <form id="form-entrenador" method="post">
+            <label for="email">Email del entrenador (ya registrado)</label>
+            <input type="email" id="email" name="email" required>
+            <button type="submit" class="btn btn-primary">Agregar al equipo</button>
+        </form>
+        <ul class="lista-alumnos-asignados lista-equipo" id="lista" aria-live="polite"></ul>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

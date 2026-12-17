@@ -1,5 +1,6 @@
 import * as gimnasioService from '../services/gimnasioService.js';
 import * as gimnasioRepository from '../repositories/gimnasioRepository.js';
+import * as entrenadorRepository from '../repositories/entrenadorRepository.js';
 import { guardarFoto } from '../services/fotoService.js';
 
 export async function getAll(req, res) {
@@ -94,5 +95,60 @@ export async function remove(req, res) {
         res.json({ message: 'Gimnasio dado de baja lógicamente' });
     } catch (error) {
         res.status(403).json({ error: error.message });
+    }
+}
+
+// --- Entrenadores del gimnasio ---
+
+// Devuelve el id del gimnasio si quien pide puede administrarlo; si no, responde el error.
+async function gimnasioAdministrable(req, res) {
+    const id = Number(req.params.id);
+    if (req.user.rol === 'GIMNASIO' && req.user.gimnasio_id !== id) {
+        res.status(403).json({ error: 'Solo podés administrar tu gimnasio' });
+        return null;
+    }
+    if (!Number.isInteger(id) || !(await gimnasioRepository.findById(id))) {
+        res.status(404).json({ error: 'Gimnasio no encontrado' });
+        return null;
+    }
+    return id;
+}
+
+export async function getEntrenadores(req, res) {
+    try {
+        const id = await gimnasioAdministrable(req, res);
+        if (id) res.json(await entrenadorRepository.findByGimnasio(id));
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
+
+export async function addEntrenador(req, res) {
+    try {
+        const id = await gimnasioAdministrable(req, res);
+        if (!id) return;
+        const email = String(req.body.email ?? '').trim();
+        if (!email) return res.status(400).json({ error: 'El email es obligatorio' });
+
+        const entrenadorId = await entrenadorRepository.findIdPorEmail(email);
+        if (!entrenadorId) return res.status(404).json({ error: 'No hay ningún entrenador registrado con ese email' });
+
+        if (!(await entrenadorRepository.asignarGimnasio(entrenadorId, id))) {
+            return res.status(409).json({ error: 'Ese entrenador ya pertenece a otro gimnasio' });
+        }
+        res.status(201).json({ message: 'Entrenador agregado' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+}
+
+export async function removeEntrenador(req, res) {
+    try {
+        const id = await gimnasioAdministrable(req, res);
+        if (!id) return;
+        await entrenadorRepository.quitarGimnasio(Number(req.params.usuarioId) || 0, id);
+        res.json({ message: 'Entrenador quitado del gimnasio' });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
     }
 }

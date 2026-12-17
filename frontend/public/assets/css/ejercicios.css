@@ -92,6 +92,8 @@
 }
 
 .btn-pagina {
+  display: inline-flex;
+  align-items: center;
   background: var(--rojo);
   color: var(--blanco);
   min-height: 44px;
@@ -112,9 +114,76 @@
   color: var(--gris);
 }
 
+/* ── Cabecera y filtros ─────────────── */
+
+.catalogo-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filtros {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filtros label {
+  display: block;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--gris);
+  margin-bottom: 4px;
+}
+
+.filtros input,
+.filtros select,
+#form-ejercicio select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: var(--radio-sm);
+  background: var(--blanco);
+  font-family: inherit;
+  font-size: .95rem;
+}
+
+#form-ejercicio select { margin-bottom: 1rem; }
+#form-ejercicio select.input-error { border: 2px solid #C0392B; }
+#form-ejercicio select.input-ok { border: 2px solid #27ae60; }
+
+#form-ejercicio input[type="url"] {
+  width: 100%;
+  padding: .6rem .8rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radio-sm);
+  font-family: inherit;
+  font-size: .95rem;
+}
+
+.badge-gimnasio {
+  font-size: .72rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--negro);
+  color: var(--crema);
+  font-weight: 600;
+}
+
 /* ── Responsive (mobile-first) ─────── */
 
 @media (min-width: 641px) {
+  .filtros {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .filtros > div { flex: 1; }
+
   .grid-ejercicios {
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }

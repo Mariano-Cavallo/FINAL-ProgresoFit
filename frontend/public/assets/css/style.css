@@ -519,6 +519,11 @@ footer img { max-width: 80px; margin-bottom: 10px; }
 }
 
 @media (min-width: 641px) {
+  /* Si los enlaces no entran en una línea, el encabezado crece */
+  .site-header { height: auto; min-height: var(--nav-h); flex-wrap: wrap; padding-block: 8px; row-gap: 4px; }
+  .site-header nav,
+  .site-header nav ul,
+  .site-header .nav-acciones { flex-wrap: wrap; justify-content: flex-end; }
   .site-header nav { display: flex; }
   .bottom-nav { display: none; }
 
@@ -538,6 +543,11 @@ footer img { max-width: 80px; margin-bottom: 10px; }
 
 @media (min-width: 769px) {
   main { max-width: 960px; }
+}
+
+/* Pantallas medianas: los enlaces van en su propio renglón */
+@media (min-width: 641px) and (max-width: 1199px) {
+  .site-header nav { order: 1; width: 100%; justify-content: center; margin-left: 0; }
 }
 
 /* ── Utilidades ────────────────────── */

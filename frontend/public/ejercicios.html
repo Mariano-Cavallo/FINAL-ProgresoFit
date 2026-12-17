@@ -15,7 +15,24 @@
 
     <main>
         <section class="seccion-ejercicios">
-            <h2>Catálogo de ejercicios</h2>
+            <div class="catalogo-cabecera">
+                <h2>Catálogo de ejercicios</h2>
+                <a id="nuevo" class="btn btn-primary" href="/ejercicios/nuevo" hidden>+ Nuevo ejercicio</a>
+            </div>
+            <p id="aviso" class="text-muted" hidden></p>
+            <form class="filtros" method="get" role="search">
+                <div>
+                    <label for="q">Nombre o músculo</label>
+                    <input type="search" id="q" name="q" maxlength="100" placeholder="Ej.: sentadilla, tríceps">
+                </div>
+                <div>
+                    <label for="grupo">Grupo muscular</label>
+                    <select id="grupo" name="grupo">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-outline">Buscar</button>
+            </form>
             <p id="mensaje" role="alert" hidden></p>
             <ul class="grid-ejercicios" id="lista"></ul>
             <nav class="paginacion" id="paginacion" aria-label="Paginación"></nav>

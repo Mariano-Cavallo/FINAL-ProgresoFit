@@ -20,6 +20,11 @@ router.post('/', authenticateToken, checkRole(['ADMIN']), gimnasioController.cre
 router.put('/:id', authenticateToken, checkRole(['ADMIN']), gimnasioController.update);
 router.delete('/:id', authenticateToken, checkRole(['ADMIN']), gimnasioController.remove);
 
+// Alta y baja de entrenadores: el propio gimnasio o el ADMIN
+router.get('/:id/entrenadores', authenticateToken, checkRole(['GIMNASIO', 'ADMIN']), gimnasioController.getEntrenadores);
+router.post('/:id/entrenadores', authenticateToken, checkRole(['GIMNASIO', 'ADMIN']), gimnasioController.addEntrenador);
+router.delete('/:id/entrenadores/:usuarioId', authenticateToken, checkRole(['GIMNASIO', 'ADMIN']), gimnasioController.removeEntrenador);
+
 //IMPLEMENTACION PARA ALTA DE GIMNASIO LIBRE (PUEDE CREARLO CUALQUIERA)
 router.post('/registrar', gimnasioController.registrar);
 export default router;

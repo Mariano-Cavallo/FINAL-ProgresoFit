@@ -42,11 +42,11 @@ export async function desuscribirse(req, res) {
 
 export async function upsertPerfil(req, res) {
   try {
-    const { especialidad, descripcion, horario, gimnasio_id } = req.body;
+    const { especialidad, descripcion, horario } = req.body;
     const perfil = await entrenadorService.actualizarPerfil(
       req.user,
       req.params.id,
-      { especialidad, descripcion, horario, gimnasio_id }
+      { especialidad, descripcion, horario }
     );
     res.json(perfil);
   } catch (error) {

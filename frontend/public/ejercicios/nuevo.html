@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo ejercicio — ProgresoFit</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/ejercicios.css">
+    <link rel="stylesheet" href="/assets/css/rutinas.css">
+    <link rel="stylesheet" href="/assets/css/formularios.css">
+    <script type="module" src="/assets/js/pages/ejercicio-form.js"></script>
+</head>
+<body>
+    <header class="site-header"></header>
+    <nav class="bottom-nav" aria-label="Menú inferior"></nav>
+
+    <main>
+        <h2>Nuevo ejercicio</h2>
+        <p id="destino" class="text-muted" hidden></p>
+        <p id="mensaje" role="alert" hidden></p>
+        <form id="form-ejercicio" method="post" novalidate>
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" maxlength="255" required>
+
+            <label for="grupo_muscular">Grupo muscular *</label>
+            <select id="grupo_muscular" name="grupo_muscular" required>
+                <option value="">— Elegí un grupo —</option>
+            </select>
+
+            <label for="dificultad">Dificultad</label>
+            <select id="dificultad" name="dificultad">
+                <option value="baja">Baja</option>
+                <option value="media" selected>Media</option>
+                <option value="alta">Alta</option>
+            </select>
+
+            <label for="musculos">Músculos involucrados</label>
+            <input type="text" id="musculos" name="musculos" maxlength="255" placeholder="Ej.: cuádriceps, glúteos">
+
+            <label for="equipamiento">Equipamiento</label>
+            <input type="text" id="equipamiento" name="equipamiento" maxlength="255" placeholder="Ej.: barra y discos">
+
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" name="descripcion" maxlength="2000"></textarea>
+
+            <label for="video_url">Video (enlace de YouTube)</label>
+            <input type="url" id="video_url" name="video_url" maxlength="500" placeholder="https://www.youtube.com/watch?v=…">
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" disabled>Crear ejercicio</button>
+                <a id="cancelar" href="/ejercicios" class="btn btn-secondary">Cancelar</a>
+            </div>
+        </form>
+    </main>
+
+    <footer></footer>
+</body>
+</html>

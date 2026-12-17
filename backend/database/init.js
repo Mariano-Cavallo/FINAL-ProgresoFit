@@ -9,6 +9,7 @@ const files = [
   join(__dirname, 'init', '01-schema.sql'),
   join(__dirname, 'init', '02-pagos.sql'),
   join(__dirname, 'init', '02-seed.sql'),
+  join(__dirname, 'init', '03-ejercicios.sql'),
 ];
 
 export async function initDatabase() {

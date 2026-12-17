@@ -45,6 +45,10 @@ Todos usan la contraseña `123456`.
 
 El rol administrador no se puede pedir desde el registro. **Antes de publicar el sitio, cambiá su contraseña**: los datos de ejemplo se cargan también en producción.
 
+## Ejercicios
+
+Hay un catálogo general (lo administra `admin@progresofit.com`) y una biblioteca por gimnasio. Para que un entrenador pueda crear ejercicios, su gimnasio tiene que agregarlo en **Mi equipo**. Los ejercicios de ejemplo se cargan desde `backend/database/init/03-ejercicios.sql`.
+
 ## Estructura
 
 ```

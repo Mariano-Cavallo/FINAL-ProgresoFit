@@ -250,3 +250,9 @@ a.ejercicio-nombre:hover {
     font-size: 3rem;
   }
 }
+
+.video-ejercicio {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}

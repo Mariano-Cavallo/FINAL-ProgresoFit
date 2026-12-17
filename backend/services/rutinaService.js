@@ -1,5 +1,4 @@
 import * as rutinaRepository from '../repositories/rutinaRepository.js';
-import * as ejercicioRepository from '../repositories/ejercicioRepository.js';
 import * as ejercicioService from './ejercicioService.js';
 
 export async function listarRutinas(user) {
@@ -88,7 +87,7 @@ export async function eliminarDia(user, rutinaId, diaId) {
 
 // --- Exercises within a day ---
 
-export async function agregarEjercicioADia(user, rutinaId, diaId, { api_ejercicio_id, series_repeticiones, orden }) {
+export async function agregarEjercicioADia(user, rutinaId, diaId, { ejercicio_id, series_repeticiones, orden }) {
   if (user.rol === 'ALUMNO') throw new Error('No tenés permiso');
 
   if (user.rol === 'ENTRENADOR') {
@@ -99,16 +98,10 @@ export async function agregarEjercicioADia(user, rutinaId, diaId, { api_ejercici
   const pertenece = await rutinaRepository.diaPertenece(diaId, rutinaId);
   if (!pertenece) throw new Error('El día no pertenece a esta rutina');
 
-  if (!api_ejercicio_id) throw new Error('api_ejercicio_id es obligatorio');
+  // Solo del catálogo general o del gimnasio del entrenador dueño de la rutina
+  await ejercicioService.asegurarUsableEnRutina(ejercicio_id, rutinaId);
 
-  // Lazy-cache: save exercise locally if not yet stored
-  let ejercicio = await ejercicioRepository.findByApiId(api_ejercicio_id);
-  if (!ejercicio) {
-    const apiData = await ejercicioService.obtenerEjercicioExterno(api_ejercicio_id);
-    ejercicio = await ejercicioRepository.saveFromApi(apiData);
-  }
-
-  return await rutinaRepository.addEjercicioToDia(diaId, { ejercicio_id: ejercicio.id, series_repeticiones, orden });
+  return await rutinaRepository.addEjercicioToDia(diaId, { ejercicio_id, series_repeticiones, orden });
 }
 
 export async function eliminarEjercicioDeDia(user, rutinaId, diaId, pivotId) {

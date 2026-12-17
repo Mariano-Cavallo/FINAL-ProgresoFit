@@ -733,3 +733,9 @@ button.resultado-item {
 }
 
 #dias { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── Equipo del gimnasio ────────────── */
+.lista-equipo { width: 100%; max-width: 640px; list-style: none; }
+.lista-equipo li { gap: 12px; flex-wrap: wrap; }
+.lista-equipo form { background: none; padding: 0; box-shadow: none; width: auto; margin: 0; }
+.lista-equipo button[type="submit"] { width: auto; padding: 6px 14px; font-size: .82rem; font-family: inherit; }

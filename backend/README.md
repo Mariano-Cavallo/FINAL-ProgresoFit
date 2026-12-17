@@ -172,6 +172,20 @@ Baja lógica (marca `activo = FALSE`). Solo ADMIN.
 - **Protegido**: SÍ + **Rol ADMIN**
 - **Respuesta 200**: `{ "message" }`
 
+#### `GET /gimnasios/:id/entrenadores`
+Lista el equipo del gimnasio.
+
+- **Protegido**: SÍ + **Rol GIMNASIO (solo el suyo) o ADMIN**
+
+#### `POST /gimnasios/:id/entrenadores`
+Suma al equipo a un entrenador ya registrado.
+
+- **Body**: `{ "email" }`
+- **Errores**: `404` no hay un entrenador con ese email, `409` ya pertenece a otro gimnasio
+
+#### `DELETE /gimnasios/:id/entrenadores/:usuarioId`
+Quita a un entrenador del equipo.
+
 ---
 
 ### Rutinas — `/rutinas`
@@ -268,11 +282,12 @@ Elimina un día de entrenamiento (y en cascada sus ejercicios).
 - **Errores**: `400` si el día no pertenece a esa rutina
 
 #### `POST /rutinas/:rutinaId/dias/:diaId/ejercicios`
-Agrega un ejercicio a un día. Recibe el ID del ejercicio en la API externa (`api_ejercicio_id`). Si el ejercicio no está en la base de datos local, lo descarga y guarda automáticamente (lazy-cache).
+Agrega a un día un ejercicio del catálogo. Solo se aceptan ejercicios activos del catálogo general o de la biblioteca del gimnasio del entrenador dueño de la rutina.
 
 - **Protegido**: SÍ + **Rol ENTRENADOR o ADMIN**
-- **Body**: `{ "api_ejercicio_id", "series_repeticiones", "orden" }`
+- **Body**: `{ "ejercicio_id", "series_repeticiones", "orden" }`
 - **Respuesta 201**: `{ id, entrenamiento_id, ejercicio_id, series_repeticiones, orden }`
+- **Errores**: `400` si el ejercicio no está disponible para la rutina
 
 #### `DELETE /rutinas/:rutinaId/dias/:diaId/ejercicios/:pivotId`
 Quita un ejercicio de un día.
@@ -296,38 +311,40 @@ Quita la asignación de una rutina a un alumno.
 
 ### Ejercicios — `/ejercicios`
 
-Los ejercicios se obtienen en tiempo real desde la API pública de **wger.de** (gratuita, sin API key). El backend actúa como proxy y transforma la respuesta al formato de la aplicación.
+El catálogo está en la base de datos y tiene dos partes:
+
+| Parte | La ven | La modifica |
+|-------|--------|-------------|
+| General (`gimnasio_id` nulo) | Todos | ADMIN |
+| Biblioteca de un gimnasio | El gimnasio, sus entrenadores y el ADMIN | El gimnasio, sus entrenadores y el ADMIN |
+
+Un alumno ve un ejercicio de una biblioteca solo si está en una de sus rutinas. A quien no le corresponde se le responde `404`.
 
 #### `GET /ejercicios`
-Lista ejercicios del catálogo externo con paginación.
+Lista paginada. Busca en nombre y músculos, sin distinguir mayúsculas ni acentos.
 
 - **Protegido**: SÍ (cualquier rol)
-- **Query params**: `?limit=20&offset=0`
-- **Respuesta 200**:
-  ```json
-  {
-    "total": 849,
-    "ejercicios": [
-      {
-        "api_id": 1962,
-        "nombre": "Step Jack",
-        "descripcion": "...",
-        "musculos": "Quads",
-        "equipamiento": "none (bodyweight exercise)",
-        "dificultad": "media",
-        "video_url": null,
-        "categoria": "Cardio"
-      }
-    ]
-  }
-  ```
+- **Query params**: `?q=&grupo=&limit=20&offset=0` (`limit` máximo 50)
+- **Respuesta 200**: `{ total, ejercicios: [...], grupos: [...], puede_crear, destino }`
+
+Cada ejercicio: `{ id, nombre, descripcion, dificultad, grupo_muscular, musculos, equipamiento, video_url, gimnasio_id, gimnasio_nombre, editable }`
 
 #### `GET /ejercicios/:id`
-Devuelve el detalle de un ejercicio por su `api_id` (el ID de wger).
+Detalle. Además de los campos anteriores devuelve `grupos`.
 
-- **Protegido**: SÍ (cualquier rol)
-- **Respuesta 200**: mismo formato que un ítem del listado
-- **Errores**: `404` ejercicio no encontrado en la API externa
+#### `POST /ejercicios`
+Crea un ejercicio. El ADMIN lo crea en el catálogo general; un gimnasio o un entrenador de su equipo, en la biblioteca del gimnasio.
+
+- **Protegido**: SÍ + **Rol ENTRENADOR, GIMNASIO o ADMIN**
+- **Body**: `{ "nombre", "grupo_muscular", "dificultad", "musculos", "equipamiento", "descripcion", "video_url" }` — obligatorios `nombre` y `grupo_muscular`; `dificultad` es `baja`, `media` o `alta`; `video_url` debe empezar con `https://`
+- **Respuesta 201**: `{ id }`
+- **Errores**: `400` datos inválidos, `403` entrenador sin gimnasio, `409` nombre repetido
+
+#### `PUT /ejercicios/:id` y `DELETE /ejercicios/:id`
+Modifica o da de baja. La baja es lógica: deja de aparecer en el catálogo, pero las rutinas que lo usan lo siguen mostrando.
+
+- **Protegido**: SÍ + **Rol ENTRENADOR, GIMNASIO o ADMIN**
+- **Errores**: `403` catálogo general sin ser ADMIN, `404` de otro gimnasio o ya dado de baja
 
 ---
 
@@ -367,7 +384,7 @@ Devuelve el perfil de un entrenador por su `usuario_id`.
 Crea o actualiza el perfil de un entrenador (upsert). Un ENTRENADOR solo puede editar su propio perfil. Un ADMIN puede editar cualquiera.
 
 - **Protegido**: SÍ + **Rol ENTRENADOR o ADMIN**
-- **Body**: `{ "especialidad", "descripcion", "horario", "gimnasio_id" }` — todos opcionales
+- **Body**: `{ "especialidad", "descripcion", "horario" }` — todos opcionales. El gimnasio no se cambia desde acá: ver `/gimnasios/:id/entrenadores`
 - **Respuesta 200**: perfil completo actualizado
 - **Errores**: `403` intentando editar el perfil de otro entrenador
 

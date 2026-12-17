@@ -56,6 +56,7 @@ async function entrenador() {
       ['Especialidad', e.especialidad],
       ['Descripción', e.descripcion, 'dd-descripcion'],
       ['Horarios', e.horario],
+      ['Gimnasio', e.gimnasio_nombre || 'Ningún gimnasio te agregó todavía'],
     ]),
     botonEditar());
 }
@@ -72,6 +73,7 @@ async function gimnasio() {
       ['Descripción', g.descripcion || '-', 'dd-descripcion'],
       ['Servicios', g.servicios || '-', 'dd-descripcion'],
     ]),
+    crear('a', { href: '/gimnasio/entrenadores', class: 'btn btn-outline' }, 'Mi equipo de entrenadores'),
     botonEditar());
 }
 
