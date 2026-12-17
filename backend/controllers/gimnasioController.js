@@ -1,4 +1,6 @@
 import * as gimnasioService from '../services/gimnasioService.js';
+import * as gimnasioRepository from '../repositories/gimnasioRepository.js';
+import { guardarFoto } from '../services/fotoService.js';
 
 export async function getAll(req, res) {
     try {
@@ -70,6 +72,19 @@ export async function updateMe(req, res) {
         res.json(actualizado);
     } catch (error) {
         res.status(403).json({ error: error.message });
+    }
+}
+
+export async function updateMyFoto(req, res) {
+    try {
+        const gimnasio_id = req.user.gimnasio_id;
+        if (!gimnasio_id) return res.status(403).json({ error: 'No tenés un perfil de gimnasio asociado' });
+
+        const foto_url = await guardarFoto(req.body, 'gym');
+        await gimnasioRepository.updateFoto(gimnasio_id, foto_url);
+        res.json({ foto_url });
+    } catch (error) {
+        res.status(error.status || 500).json({ error: error.message });
     }
 }
 

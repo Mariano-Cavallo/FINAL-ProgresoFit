@@ -1,6 +1,7 @@
 import * as usuarioService from '../services/usuarioService.js';
 import * as usuarioRepository from '../repositories/usuarioRepository.js';
 import * as entrenadorRepository from '../repositories/entrenadorRepository.js';
+import { guardarFoto } from '../services/fotoService.js';
 
 export async function createEntrenador(req, res) {
   try {
@@ -33,6 +34,16 @@ export async function updateProfile(req, res) {
   }
 }
 
+export async function updateFoto(req, res) {
+  try {
+    const foto_url = await guardarFoto(req.body, 'usr');
+    await usuarioRepository.updateProfile(req.user.id, { foto_url });
+    res.json({ foto_url });
+  } catch (error) {
+    res.status(error.status || 500).json({ error: error.message });
+  }
+}
+
 export async function getMisEntrenadores(req, res) {
   try {
     const entrenadores = await entrenadorRepository.findMisEntrenadores(req.user.id);
@@ -53,6 +64,9 @@ export async function getMisAlumnos(req, res) {
 
 export async function getProfile(req, res) {
   try {
+    if (req.user.rol !== 'ADMIN' && req.user.id !== Number(req.params.id)) {
+      return res.status(403).json({ error: 'Solo podés ver tu propio perfil' });
+    }
     const user = await usuarioService.getProfile(req.params.id);
     res.json(user);
   } catch (error) {

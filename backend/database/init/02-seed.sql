@@ -120,6 +120,11 @@ INSERT INTO gimnasio_aforo (gimnasio_id, capacidad_maxima, ocupacion_actual) VAL
 (1, 50, 0)
 ON CONFLICT (gimnasio_id) DO NOTHING;
 
+-- Gimnasios que se hayan registrado sin fila de aforo
+INSERT INTO gimnasio_aforo (gimnasio_id)
+SELECT id FROM gimnasios
+ON CONFLICT (gimnasio_id) DO NOTHING;
+
 -- Reset sequences to avoid PK conflicts with new inserts
 SELECT setval('usuarios_id_seq', (SELECT COALESCE(MAX(id), 0) FROM usuarios));
 SELECT setval('gimnasios_id_seq', (SELECT COALESCE(MAX(id), 0) FROM gimnasios));

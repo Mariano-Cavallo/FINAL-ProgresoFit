@@ -37,9 +37,9 @@ export async function activarPorPago(suscripcionId) {
   const hoy = new Date();
   const fechaFin = new Date(hoy);
   fechaFin.setDate(fechaFin.getDate() + 30);
-  return await suscripcionRepository.updateEstado(
+  return await suscripcionRepository.activar(
     suscripcionId,
-    'activa',
+    hoy.toISOString().slice(0, 10),
     fechaFin.toISOString().slice(0, 10)
   );
 }

@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { pool } from '../database/connection.js';
+import { crearAforo } from '../repositories/gimnasioRepository.js';
 
 const SALT_ROUNDS = 10;
 
@@ -9,6 +10,11 @@ export async function register(email, password, rol = 'ALUMNO', gymData = {}) {
 
     if (existing.length > 0) {
         throw new Error('El correo ya está registrado');
+    }
+
+    // Se valida antes de insertar para no dejar un usuario sin gimnasio.
+    if (rol === 'GIMNASIO' && !gymData.nombre) {
+        throw new Error('El nombre del gimnasio es obligatorio');
     }
 
     const hashedPassword = await bcrypt.hash(password, SALT_ROUNDS);
@@ -23,13 +29,12 @@ export async function register(email, password, rol = 'ALUMNO', gymData = {}) {
 
     if (rol === 'GIMNASIO') {
         const { nombre, direccion, horarios, telefono, descripcion, servicios } = gymData;
-        if (!nombre) throw new Error('El nombre del gimnasio es obligatorio');
-
         const { rows: [{ id: gymId }] } = await pool.query(
             'INSERT INTO gimnasios (usuario_id, nombre, direccion, horarios, telefono, email, descripcion, servicios) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id',
             [userId, nombre, direccion || null, horarios || null, telefono || null, email, descripcion || null, servicios || null]
         );
         gimnasio_id = gymId;
+        await crearAforo(gymId);
     }
 
     return { id: userId, email, rol, gimnasio_id };

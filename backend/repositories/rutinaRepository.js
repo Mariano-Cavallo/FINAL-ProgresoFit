@@ -166,8 +166,8 @@ export async function addEjercicioToDia(diaId, { ejercicio_id, series_repeticion
   return { id, entrenamiento_id: diaId, ejercicio_id, series_repeticiones, orden };
 }
 
-export async function removeEjercicioFromDia(pivotId) {
-  await pool.query('DELETE FROM entrenamiento_ejercicios WHERE id = $1', [pivotId]);
+export async function removeEjercicioFromDia(pivotId, diaId) {
+  await pool.query('DELETE FROM entrenamiento_ejercicios WHERE id = $1 AND entrenamiento_id = $2', [pivotId, diaId]);
 }
 
 // --- Assignment ---

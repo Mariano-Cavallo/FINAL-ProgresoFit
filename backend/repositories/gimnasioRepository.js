@@ -34,7 +34,16 @@ export async function create({ usuario_id, nombre, direccion, horarios, telefono
         'INSERT INTO gimnasios (usuario_id, nombre, direccion, horarios, telefono, email, descripcion, servicios, foto_url) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id',
         [usuario_id || null, nombre, direccion || null, horarios || null, telefono || null, email || null, descripcion || null, servicios || null, foto_url]
     );
+    await crearAforo(id);
     return { id, usuario_id, nombre, direccion, horarios, telefono, email, descripcion, servicios, foto_url, activo: true };
+}
+
+export async function crearAforo(gimnasioId) {
+    await pool.query('INSERT INTO gimnasio_aforo (gimnasio_id) VALUES ($1) ON CONFLICT (gimnasio_id) DO NOTHING', [gimnasioId]);
+}
+
+export async function updateFoto(id, fotoUrl) {
+    await pool.query('UPDATE gimnasios SET foto_url = $1 WHERE id = $2', [fotoUrl, id]);
 }
 
 export async function update(id, { nombre, direccion, horarios, telefono, descripcion, servicios, foto_url }) {

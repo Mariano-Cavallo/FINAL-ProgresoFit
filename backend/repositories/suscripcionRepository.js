@@ -13,13 +13,6 @@ export async function findActiveByUsuario(usuarioId) {
 }
 
 export async function create({ usuario_id, plan, precio, fecha_inicio, fecha_fin, estado = 'pendiente' }) {
-  // Cancel any existing active subscription first
-  await pool.query(
-    `UPDATE suscripciones SET estado = 'cancelada'
-     WHERE usuario_id = $1 AND estado = 'activa'`,
-    [usuario_id]
-  );
-
   const { rows: [{ id }] } = await pool.query(
     `INSERT INTO suscripciones (usuario_id, plan, precio, fecha_inicio, fecha_fin, estado)
      VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
@@ -36,10 +29,31 @@ export async function findById(id) {
   return row;
 }
 
-export async function updateEstado(id, estado, fechaFin) {
-  const result = await pool.query(
-    'UPDATE suscripciones SET estado = $1, fecha_fin = $2 WHERE id = $3',
-    [estado, fechaFin, id]
-  );
-  return result.rowCount > 0;
+// Activa la suscripción pagada y recién ahí cancela la que estaba activa.
+export async function activar(id, fechaInicio, fechaFin) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rows: [sub] } = await client.query('SELECT usuario_id FROM suscripciones WHERE id = $1 FOR UPDATE', [id]);
+    if (!sub) {
+      await client.query('ROLLBACK');
+      return false;
+    }
+    await client.query(
+      `UPDATE suscripciones SET estado = 'cancelada'
+       WHERE usuario_id = $1 AND estado = 'activa' AND id <> $2`,
+      [sub.usuario_id, id]
+    );
+    await client.query(
+      `UPDATE suscripciones SET estado = 'activa', fecha_inicio = $1, fecha_fin = $2 WHERE id = $3`,
+      [fechaInicio, fechaFin, id]
+    );
+    await client.query('COMMIT');
+    return true;
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
+  }
 }

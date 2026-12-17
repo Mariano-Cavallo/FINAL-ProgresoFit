@@ -1,9 +1,22 @@
 import jwt from 'jsonwebtoken';
 
+export const COOKIE_NAME = 'pf_session';
+
+function leerCookie(req, nombre){
+    for (const parte of (req.headers.cookie ?? '').split(';')) {
+        const i = parte.indexOf('=');
+        if (i !== -1 && parte.slice(0, i).trim() === nombre) {
+            return parte.slice(i + 1).trim();
+        }
+    }
+    return null;
+}
+
 export function authenticateToken(req, res, next){
-    //El header viene asi: "Authorization: Bearer <token>"
+    // El token llega en el header "Authorization: Bearer <token>"
+    // o en la cookie de sesión que se crea en el login.
     const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1]; //Sacamos el "Bearer"
+    const token = (authHeader && authHeader.split(' ')[1]) || leerCookie(req, COOKIE_NAME);
 
     if (!token){
         return res.status(401).json({error: 'Token no proporcionado'});
@@ -17,7 +30,7 @@ export function authenticateToken(req, res, next){
         req.user = decoded;
         next(); //Continua con el siguiente middleware controller
     } catch (error){
-        return res.status(403).json({ error: 'Token inválido o expirado'});
+        return res.status(401).json({ error: 'Token inválido o expirado'});
     }
 }
 

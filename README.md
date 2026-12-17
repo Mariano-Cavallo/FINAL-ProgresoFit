@@ -72,15 +72,9 @@ Abrí **http://localhost:8000** en el navegador.
 2. Completá el formulario con nombre, email y contraseña.
 3. Iniciá sesión con tus credenciales.
 
-### Crear un usuario ADMIN (para gestionar gimnasios)
+### Usuario ADMIN (para gestionar gimnasios)
 
-El primer ADMIN se crea desde la terminal porque el rol ADMIN no está disponible en el formulario público:
-
-```bash
-curl -X POST http://localhost:3000/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"email":"admin@progresofit.com","password":"admin123","rol":"ADMIN"}'
-```
+El rol ADMIN no se puede pedir desde el registro, ni en el formulario ni en la API. Los datos de ejemplo ya incluyen `admin@progresofit.com` (contraseña `123456`). Cambiá esa contraseña antes de publicar el sitio.
 
 Con ese usuario podés crear, editar y dar de baja gimnasios desde la API (ver documentación del backend en `ProgresoFitBackend/README.md`).
 

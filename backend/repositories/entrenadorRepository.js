@@ -63,7 +63,7 @@ export async function upsertPerfil(usuarioId, { especialidad, descripcion, horar
        especialidad = EXCLUDED.especialidad,
        descripcion  = EXCLUDED.descripcion,
        horario      = EXCLUDED.horario,
-       gimnasio_id  = EXCLUDED.gimnasio_id`,
+       gimnasio_id  = COALESCE(EXCLUDED.gimnasio_id, entrenadores.gimnasio_id)`,
     [usuarioId, especialidad || null, descripcion || null, horario || null, gimnasio_id || null]
   );
 }

@@ -11,7 +11,7 @@ export async function getAll(req, res) {
 
 export async function getById(req, res) {
   try {
-    const rutina = await rutinaService.obtenerRutina(req.params.id);
+    const rutina = await rutinaService.obtenerRutina(req.user, req.params.id);
     res.json(rutina);
   } catch (error) {
     res.status(404).json({ error: error.message });

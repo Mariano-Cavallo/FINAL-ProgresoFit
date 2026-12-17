@@ -12,9 +12,19 @@ export async function listarRutinas(user) {
   return await rutinaRepository.findAll();
 }
 
-export async function obtenerRutina(id) {
+export async function obtenerRutina(user, id) {
   const rutina = await rutinaRepository.findById(id);
   if (!rutina) throw new Error('Rutina no encontrada');
+
+  const esDuenio = user.rol === 'ADMIN' || (user.rol === 'ENTRENADOR' && rutina.entrenador_id === user.id);
+  const asignada = rutina.alumnos_asignados.some((alumno) => alumno.id === user.id);
+
+  // Mismo criterio que el listado: se responde "no encontrada" para no revelar que existe.
+  if ((user.rol === 'ALUMNO' && !asignada) || (user.rol === 'ENTRENADOR' && !esDuenio)) {
+    throw new Error('Rutina no encontrada');
+  }
+  // La lista de alumnos (con sus emails) es solo para quien gestiona la rutina.
+  if (!esDuenio) delete rutina.alumnos_asignados;
   return rutina;
 }
 
@@ -109,7 +119,10 @@ export async function eliminarEjercicioDeDia(user, rutinaId, diaId, pivotId) {
     if (!esOwner) throw new Error('Solo podés modificar tus propias rutinas');
   }
 
-  await rutinaRepository.removeEjercicioFromDia(pivotId);
+  const pertenece = await rutinaRepository.diaPertenece(diaId, rutinaId);
+  if (!pertenece) throw new Error('El día no pertenece a esta rutina');
+
+  await rutinaRepository.removeEjercicioFromDia(pivotId, diaId);
 }
 
 // --- Assignment ---
@@ -119,6 +132,9 @@ export async function asignarRutina(user, rutinaId, alumnoId) {
     throw new Error('Solo entrenadores y admins pueden asignar rutinas');
   }
   if (!alumnoId) throw new Error('alumno_id es obligatorio');
+  if (user.rol === 'ENTRENADOR' && !(await rutinaRepository.isOwner(rutinaId, user.id))) {
+    throw new Error('Solo podés asignar tus propias rutinas');
+  }
 
   const assigned = await rutinaRepository.asignarAlumno(rutinaId, alumnoId, user.id);
   if (!assigned) throw new Error('La rutina ya estaba asignada a este alumno');
@@ -128,6 +144,9 @@ export async function asignarRutina(user, rutinaId, alumnoId) {
 export async function desasignarRutina(user, rutinaId, alumnoId) {
   if (!['ENTRENADOR', 'ADMIN'].includes(user.rol)) {
     throw new Error('Solo entrenadores y admins pueden desasignar rutinas');
+  }
+  if (user.rol === 'ENTRENADOR' && !(await rutinaRepository.isOwner(rutinaId, user.id))) {
+    throw new Error('Solo podés desasignar tus propias rutinas');
   }
   await rutinaRepository.desasignarAlumno(rutinaId, alumnoId);
 }

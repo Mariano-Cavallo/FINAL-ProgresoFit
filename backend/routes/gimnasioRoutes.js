@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import * as gimnasioController from '../controllers/gimnasioController.js';
 import { authenticateToken, checkRole } from '../middleware/authMiddleware.js';
+import { imagenBody } from '../middleware/imagenBody.js';
 
 const router = Router();//mini router de la clase Express de Node.js
 
@@ -11,6 +12,8 @@ router.get('/:id', authenticateToken, gimnasioController.getById);
 
 // Gym account manages its own profile
 router.put('/me', authenticateToken, checkRole(['GIMNASIO']), gimnasioController.updateMe);
+
+router.put('/me/foto', authenticateToken, checkRole(['GIMNASIO']), imagenBody, gimnasioController.updateMyFoto);
 
 // ADMIN-only: create, update any gym, delete
 router.post('/', authenticateToken, checkRole(['ADMIN']), gimnasioController.create);

@@ -12,6 +12,7 @@ import suscripcionRoutes from '../routes/suscripcionRoutes.js';
 import accesosRoutes from '../routes/accesosRoutes.js';
 import claseRoutes from '../routes/claseRoutes.js';
 import mercadopagoRoutes from '../routes/mercadopago.routes.js';
+import { UPLOADS_DIR } from '../services/fotoService.js';
 
 dotenv.config();
 
@@ -31,6 +32,9 @@ app.use('/mercadopago/webhook', express.raw({ type: 'application/json' }), (req,
 });
 
 app.use(express.json()); // Parsea el body de las request a JSON
+
+// Fotos y logos subidos por los usuarios
+app.use('/uploads', express.static(UPLOADS_DIR));
 
 //Rutas por las que pasara mi App
 app.use('/auth', authRoutes);
@@ -53,7 +57,8 @@ app.get('/', (req, res) => {
 //Manejo de errores global:
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ error: 'Algo salio mal en el servidor' });
+  if (err.status === 413) return res.status(413).json({ error: 'La imagen supera los 2 MB' });
+  res.status(err.status || 500).json({ error: 'Algo salio mal en el servidor' });
 });
 
 const PORT = process.env.PORT || 3000;

@@ -5,7 +5,8 @@ import * as suscripcionService from '../services/suscripcionService.js';
 
 export async function createPreference(req, res) {
   try {
-    const { suscripcion_id, monto, titular, email, descripcion } = req.body;
+    // El monto, el email y la descripción los define el servidor, no el navegador.
+    const { suscripcion_id, titular } = req.body;
 
     if (!suscripcion_id) {
       return res.status(400).json({
@@ -14,29 +15,30 @@ export async function createPreference(req, res) {
       });
     }
 
-    if (!monto || Number(monto) <= 0) {
-      return res.status(400).json({
-        error: 'validation_error',
-        message: 'Monto debe ser > 0',
-      });
-    }
-
     const suscripcion = await suscripcionRepository.findById(suscripcion_id);
-    if (!suscripcion) {
+    if (!suscripcion || suscripcion.usuario_id !== req.user.id) {
       return res.status(404).json({
         error: 'not_found',
         message: 'Suscripción no encontrada',
       });
     }
+    if (suscripcion.estado !== 'pendiente') {
+      return res.status(409).json({
+        error: 'conflict',
+        message: 'La suscripción no está pendiente de pago',
+      });
+    }
+
+    const monto = Number(suscripcion.precio);
 
     let preference;
     try {
       preference = await mercadopagoService.createPreference({
         suscripcionId: suscripcion_id,
-        monto: Number(monto),
+        monto,
         titular: titular || '',
-        email: email || '',
-        descripcion: descripcion || 'ProgresoFit - Suscripción',
+        email: req.user.email,
+        descripcion: `ProgresoFit - ${suscripcion.plan} 30d`,
       });
     } catch (mpError) {
       console.error('[MercadoPago] Error al crear preferencia:', mpError);
@@ -48,7 +50,7 @@ export async function createPreference(req, res) {
 
     const pago = await pagoRepository.create({
       suscripcion_id,
-      monto: Number(monto),
+      monto,
       mp_preference_id: preference.preferenceId,
     });
 
