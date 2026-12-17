@@ -62,5 +62,17 @@ services:
     depends_on:
       - backend
 
+  # ==================== FRONTEND NUEVO (sin PHP) ====================
+  web:
+    container_name: progresofit-web
+    restart: always
+    build: ./frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./frontend/public:/usr/share/nginx/html:ro
+    depends_on:
+      - backend
+
 volumes:
   postgres_data:

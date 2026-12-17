@@ -43,6 +43,7 @@ Esto levanta automáticamente:
 | Servicio | URL / Puerto |
 |----------|-------------|
 | Frontend PHP | http://localhost:8000 |
+| Frontend nuevo (en migración, sin PHP) | http://localhost:8080 |
 | Backend API | http://localhost:3000 |
 | MySQL | localhost:3306 |
 
